@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Academy | Admission Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5A52D3;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --light: #F8F9FF;
+            --dark: #2D2B55;
+            --gray: #8C8AA7;
+            --success: #4CD964;
+            --warning: #FFCC00;
+            --danger: #FF3B30;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .illustration-side {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .illustration-side::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -100px;
+            right: -100px;
+        }
+
+        .illustration-side::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -80px;
+            left: -80px;
+        }
+
+        .illustration-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .illustration-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .illustration-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .features {
+            text-align: left;
+            margin-top: 40px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .feature i {
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .form-side {
+            flex: 1.2;
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #EFF1F6;
+            z-index: 1;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #EFF1F6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .step-name {
+            font-size: 0.85rem;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active .step-number {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        .progress-step.active .step-name {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 16px 16px 50px;
+            border: 2px solid #EFF1F6;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            padding-left: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        .course-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .course-option {
+            position: relative;
+        }
+
+        .course-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .course-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+            background: var(--light);
+            border: 2px solid #EFF1F6;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .course-label i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .course-option input:checked + .course-label {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-next:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-prev {
+            background: #EFF1F6;
+            color: var(--dark);
+        }
+
+        .btn-prev:hover {
+            background: #E1E5EE;
+        }
+
+        .btn-submit {
+            background: var(--success);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 217, 100, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: #3AC753;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 217, 100, 0.4);
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .success-message i {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .success-message p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .illustration-side {
+                padding: 30px 20px;
+            }
+            
+            .form-side {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="illustration-side">
+            <div class="illustration-content">
+                <h2>Begin Your Journey to Excellence</h2>
+                <p>Join thousands of students who have transformed their careers with our world-class education programs.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h4>Expert Faculty</h4>
+                            <p>Learn from industry professionals</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-laptop-code"></i>
+                        <div>
+                            <h4>Modern Curriculum</h4>
+                            <p>Updated with latest industry trends</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-briefcase"></i>
+                        <div>
+                            <h4>Career Support</h4>
+                            <p>Placement assistance and guidance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-side">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Elite Academy</h1>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-step active">
+                    <div class="step-number">1</div>
+                    <div class="step-name">Personal</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">2</div>
+                    <div class="step-name">Education</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">3</div>
+                    <div class="step-name">Course</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">4</div>
+                    <div class="step-name">Review</div>
+                </div>
+            </div>
+
+            <!-- Web3Forms API Integration -->
+            <form id="admissionForm" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="718a1ed2-1207-40fe-a726-0dcb1ca32b3f">
+                <input type="hidden" name="subject" value="New Admission Form Submission - Elite Academy">
+                <input type="hidden" name="from_name" value="Elite Academy Admission Form">
+                <input type="checkbox" name="botcheck" style="display: none;">
+
+                <!-- Step 1: Personal Information -->
+                <div class="form-section active" id="step1">
+                    <h2 class="section-title">Personal Information</h2>
+                    <p class="section-subtitle">Tell us about yourself</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="required">First Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="required">Last Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob" class="required">Date of Birth</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="dob" name="dob" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <div></div> <!-- Empty div for spacing -->
+                        <button type="button" class="btn-next" onclick="nextStep(1)">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Education Background -->
+                <div class="form-section" id="step2">
+                    <h2 class="section-title">Education Background</h2>
+                    <p class="section-subtitle">Tell us about your academic history</p>
+                    
+                    <div class="form-group">
+                        <label for="educationLevel" class="required">Highest Education Level</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                            <select id="educationLevel" name="educationLevel" required>
+                                <option value="">Select Education Level</option>
+                                <option value="high-school">High School</option>
+                                <option value="associate">Associate Degree</option>
+                                <option value="bachelor">Bachelor's Degree</option>
+                                <option value="master">Master's Degree</option>
+                                <option value="phd">PhD</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="institution" class="required">Previous Institution</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-school"></i>
+                            <input type="text" id="institution" name="institution" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fieldOfStudy">Field of Study</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-book"></i>
+                            <input type="text" id="fieldOfStudy" name="fieldOfStudy">
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn-prev" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" class="btn-next" onclick="nextStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Course Selection -->
+                <div class="form-section" id="step3">
+                    <h2 class="section-title">Course Selection</h2>
+                    <p class="section-subtitle">Choose your desired program</p>
+                    
+                    <div class="form-group">
+                        <label class="required">Select Course Category</label>
+                        <div class="course-options">
+                            <div class="course-option">
+                                <input type="radio" id="tech" name="courseCategory" value="tech">
+                                <label for="tech" class="course-label">
+                                    <i class="fas fa-laptop-code"></i>
+                                    <span>Technology</span>
+                                </label>
+                            </div>
+                            <div class="course-option">
+                                <input type="radio" id="business" name="courseCategory" value="business">
+                                <label for="business" class="course-label">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Business</span>
+                                </label>
+                            </div>
+                            <div class="course-option">
+                                <input type="radio" id="language" name="courseCategory" value="language">
+                                <label for="language" class="course-label">
+                                    <i class="fas fa-language"></i>
+                                    <span>Languages</span>
+                                </label>
+                            </div>
+                            <div class="course-option">
+                                <input type="radio" id="arts" name="courseCategory" value="arts">
+                                <label for="arts" class="course-label">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Arts & Design</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="course" class="required">Select Specific Course</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-book-open"></i>
+                            <select id="course" name="course" required>
+                                <option value="">Select a Course</option>
+                                <option value="web-dev">Web Development</option>
+                                <option value="data-science">Data Science</option>
+                                <option value="digital-marketing">Digital Marketing</option>
+                                <option value="business-management">Business Management</option>
+                                <option value="english">English Language</option>
+                                <option value="spanish">Spanish Language</option>
+                                <option value="graphic-design">Graphic Design</option>
+                                <option value="ui-ux">UI/UX Design</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Additional Information</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your expectations or any special requirements..."></textarea>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn-prev" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" class="btn-next" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review & Submit -->
+                <div class="form-section" id="step4">
+                    <h2 class="section-title">Review Your Information</h2>
+                    <p class="section-subtitle">Please verify all details before submission</p>
+                    
+                    <div class="form-group">
+                        <div style="background: var(--light); padding: 20px; border-radius: 12px;">
+                            <h3 style="margin-bottom: 15px; color: var(--primary);">Application Summary</h3>
+                            <div id="summary-content">
+                                <!-- Summary will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-option" style="display: flex; align-items: flex-start; gap: 10px;">
+                            <input type="checkbox" id="agree" name="agree" style="width: auto; margin-top: 5px;" required>
+                            <label for="agree" style="font-size: 0.9rem;">I certify that the information provided is accurate and complete to the best of my knowledge. I agree to the terms and conditions of Elite Academy.</label>
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn-prev" onclick="prevStep(4)"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Application</button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading" id="loadingState">
+                    <i class="fas fa-spinner"></i>
+                    <p>Submitting your application...</p>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>Application Submitted Successfully!</h2>
+                    <p>Thank you for your application to Elite Academy. Our admissions team will review your information and contact you within 3-5 business days.</p>
+                    <p style="margin-top: 20px;">You will receive a confirmation email shortly.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        
+        function nextStep(step) {
+            if (validateStep(step)) {
+                document.getElementById(`step${step}`).classList.remove('active');
+                document.querySelectorAll('.progress-step')[step-1].classList.remove('active');
+                
+                currentStep = step + 1;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                document.querySelectorAll('.progress-step')[currentStep-1].classList.add('active');
+                
+                if (currentStep === 4) {
+                    updateSummary();
+                }
+            }
+        }
+        
+        function prevStep(step) {
+            document.getElementById(`step${step}`).classList.remove('active');
+            document.querySelectorAll('.progress-step')[step-1].classList.remove('active');
+            
+            currentStep = step - 1;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.querySelectorAll('.progress-step')[currentStep-1].classList.add('active');
+        }
+        
+        function validateStep(step) {
+            let isValid = true;
+            
+            if (step === 1) {
+                const firstName = document.getElementById('firstName');
+                const lastName = document.getElementById('lastName');
+                const email = document.getElementById('email');
+                const phone = document.getElementById('phone');
+                const dob = document.getElementById('dob');
+                
+                if (!firstName.value) {
+                    highlightError(firstName);
+                    isValid = false;
+                }
+                if (!lastName.value) {
+                    highlightError(lastName);
+                    isValid = false;
+                }
+                if (!email.value || !isValidEmail(email.value)) {
+                    highlightError(email);
+                    isValid = false;
+                }
+                if (!phone.value) {
+                    highlightError(phone);
+                    isValid = false;
+                }
+                if (!dob.value) {
+                    highlightError(dob);
+                    isValid = false;
+                }
+            } else if (step === 2) {
+                const educationLevel = document.getElementById('educationLevel');
+                const institution = document.getElementById('institution');
+                
+                if (!educationLevel.value) {
+                    highlightError(educationLevel);
+                    isValid = false;
+                }
+                if (!institution.value) {
+                    highlightError(institution);
+                    isValid = false;
+                }
+            } else if (step === 3) {
+                const courseCategory = document.querySelector('input[name="courseCategory"]:checked');
+                const course = document.getElementById('course');
+                
+                if (!courseCategory) {
+                    alert('Please select a course category');
+                    isValid = false;
+                }
+                if (!course.value) {
+                    highlightError(course);
+                    isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+        
+        function highlightError(element) {
+            element.style.borderColor = 'var(--danger)';
+            element.focus();
+            
+            // Remove error highlight after 3 seconds
+            setTimeout(() => {
+                element.style.borderColor = '';
+            }, 3000);
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function updateSummary() {
+            const summaryContent = document.getElementById('summary-content');
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const dob = document.getElementById('dob').value;
+            const educationLevel = document.getElementById('educationLevel').value;
+            const institution = document.getElementById('institution').value;
+            const fieldOfStudy = document.getElementById('fieldOfStudy').value;
+            const courseCategory = document.querySelector('input[name="courseCategory"]:checked')?.value || 'Not selected';
+            const course = document.getElementById('course').value;
+            const message = document.getElementById('message').value;
+            
+            summaryContent.innerHTML = `
+                <p><strong>Name:</strong> ${firstName} ${lastName}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Phone:</strong> ${phone}</p>
+                <p><strong>Date of Birth:</strong> ${dob}</p>
+                <p><strong>Education Level:</strong> ${educationLevel}</p>
+                <p><strong>Previous Institution:</strong> ${institution}</p>
+                <p><strong>Field of Study:</strong> ${fieldOfStudy || 'Not specified'}</p>
+                <p><strong>Course Category:</strong> ${courseCategory}</p>
+                <p><strong>Selected Course:</strong> ${course}</p>
+                <p><strong>Additional Information:</strong> ${message || 'None provided'}</p>
+            `;
+        }
+
+        // Handle form submission
+        document.getElementById('admissionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const agree = document.getElementById('agree');
+            if (!agree.checked) {
+                alert('Please agree to the terms and conditions before submitting');
+                return;
+            }
+            
+            // Show loading state
+            document.getElementById('step4').style.display = 'none';
+            document.getElementById('loadingState').style.display = 'block';
+            
+            try {
+                // Prepare form data
+                const formData = new FormData(this);
+                
+                // Add additional hidden fields for better email formatting
+                formData.append('name', `${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`);
+                formData.append('course_info', `Course: ${document.getElementById('course').value} | Category: ${document.querySelector('input[name="courseCategory"]:checked')?.value}`);
+                
+                // Submit to Web3Forms
+                const response = await fetch(this.action, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Show success message
+                    document.getElementById('loadingState').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Reset form after 5 seconds
+                    setTimeout(() => {
+                        this.reset();
+                        // Reset to first step
+                        document.querySelectorAll('.form-section').forEach(section => {
+                            section.style.display = 'none';
+                        });
+                        document.getElementById('step1').classList.add('active');
+                        document.getElementById('step1').style.display = 'block';
+                        
+                        // Reset progress bar
+                        document.querySelectorAll('.progress-step').forEach(step => {
+                            step.classList.remove('active');
+                        });
+                        document.querySelectorAll('.progress-step')[0].classList.add('active');
+                        
+                        currentStep = 1;
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 5000);
+                } else {
+                    throw new Error(result.message || 'Submission failed');
+                }
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('step4').style.display = 'block';
+                alert('There was an error submitting your application. Please try again.');
+            }
+        });
+        
+        // Format phone number
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                value = '+' + value;
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
